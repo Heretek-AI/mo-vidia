@@ -26,7 +26,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   resolve-upstream:
@@ -42,6 +42,8 @@ jobs:
     steps:
       - name: Checkout mo-vidia
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Check upstream NVIDIA/open-gpu-kernel-modules
         id: meta
@@ -124,6 +126,8 @@ jobs:
 
       - name: Checkout mo-vidia
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Build xorg-x11-drv-nvidia-kmodsrc, akmod-nvidia, and binary kmod-nvidia RPMs
         env:
@@ -152,10 +156,14 @@ jobs:
     name: Publish GitHub Release & DNF Repository
     needs: [resolve-upstream, build-rpms]
     if: needs.resolve-upstream.outputs.should_build == 'true'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout mo-vidia
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Download all RPM artifacts
         uses: actions/download-artifact@v4
