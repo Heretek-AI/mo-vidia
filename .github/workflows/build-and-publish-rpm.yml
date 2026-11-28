@@ -26,7 +26,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   resolve-upstream:
@@ -152,6 +152,8 @@ jobs:
     name: Publish GitHub Release & DNF Repository
     needs: [resolve-upstream, build-rpms]
     if: needs.resolve-upstream.outputs.should_build == 'true'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout mo-vidia
