@@ -3,3 +3,6 @@ review/
 *.rpm
 *.tar.xz
 *.log
+
+# Local Claude Code overrides (never synced by fleet-sync)
+.claude/settings.local.json
